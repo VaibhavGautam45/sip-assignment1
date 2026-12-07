@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Developer Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b1020;
+    --card: #141b2e;
+    --text: #f1f5f9;
+    --muted: #a1acc0;
+    --primary: #8b5cf6;
+    --secondary: #38bdf8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,16,32,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #252d42;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid #4c3b82;
+    background: #211b3d;
+    border-radius: 30px;
+    color: #c4b5fd;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 600px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, var(--primary), #6366f1);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .3s;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #8b5cf655;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #64748b;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #252f47;
+    padding: 28px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+.info-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #293147;
+}
+
+.info-item span {
+    color: var(--muted);
+}
+
+.info-item strong {
+    display: block;
+    color: var(--secondary);
+}
+
+.skills-grid,
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.progress {
+    height: 7px;
+    background: #293147;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+}
+
+.education-card {
+    border-left: 3px solid var(--primary);
+}
+
+.project-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--secondary);
+    text-decoration: none;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.achievement {
+    margin-top: 20px;
+}
+
+.contact-box {
+    max-width: 650px;
+}
+
+.contact-box p {
+    margin: 15px 0;
+    color: var(--muted);
+}
+
+.contact-box a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #252d42;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+
+@media(max-width: 480px) {
+    .navbar {
+        align-items: flex-start;
+        padding: 15px 0;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .btn {
+        margin-bottom: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="container navbar">
+    <div class="logo">Portfolio.</div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero container">
+<div class="hero-content">
+    <span class="tag">👋 Welcome to my portfolio</span>
+
+    <h1>Hi, I'm <span class="gradient">Vaibhav Gautam</span></h1>
+
+    <h2>Computer Science Student & Aspiring Developer</h2>
+
+    <p>
+        I am a passionate computer science student interested in
+        software development, problem solving and building
+        innovative digital experiences.
+    </p>
+
+    <a href="#projects" class="btn">Explore My Work →</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me better</p>
+
+    <div class="about-grid">
+        <div class="card">
+            <h3>Who Am I?</h3>
+            <p>
+                Hello! I'm Vaibhav Gautam, currently pursuing my degree
+                in Computer Science and Engineering.
+
+                I enjoy learning new technologies, solving
+                challenging problems and developing projects
+                that solve real-world problems.
+
+                My goal is to become a skilled software developer
+                and continuously improve my technical abilities.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="info-item">
+                <span>College</span>
+                <strong>MITS  gwalior</strong>
+            </div>
+            <div class="info-item">
+                <span>Branch</span>
+                <strong>Computer Science & Engineering</strong>
+            </div>
+            <div class="info-item">
+                <span>Academic Year</span>
+                <strong>2026 - 2027</strong>
+            </div>
+            <div class="info-item">
+                <span>Location</span>
+                <strong>Jhansi, India</strong>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic journey</p>
+
+    <div class="card education-card">
+        <h3>Bachelor's Degree</h3>
+        <p>MITS  gwalior</p>
+        <p>Branch: Computer Science & Engineering</p>
+        <p>Year: 2023 - 2027</p>
+        <p>CGPA: 8.69</p>
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Technologies I work with</p>
+
+    <div class="skills-grid">
+        <div class="card">
+            <h3>Frontend Development</h3>
+            <div class="skill">
+                <div class="skill-name"><span>HTML</span><span>90%</span></div>
+                <div class="progress"><div style="width:90%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>CSS</span><span>85%</span></div>
+                <div class="progress"><div style="width:85%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+                <div class="progress"><div style="width:75%"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Programming</h3>
+            <div class="skill">
+                <div class="skill-name"><span>C++</span><span>80%</span></div>
+                <div class="progress"><div style="width:80%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>Java</span><span>70%</span></div>
+                <div class="progress"><div style="width:70%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>Python</span><span>65%</span></div>
+                <div class="progress"><div style="width:65%"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tools & Technologies</h3>
+            <div class="skill">
+                <div class="skill-name"><span>Git & GitHub</span><span>80%</span></div>
+                <div class="progress"><div style="width:80%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>React</span><span>70%</span></div>
+                <div class="progress"><div style="width:70%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name"><span>MongoDB</span><span>65%</span></div>
+                <div class="progress"><div style="width:65%"></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Some projects I've worked on</p>
+
+    <div class="projects-grid">
+        <div class="card">
+            <div class="project-icon">🌐</div>
+            <h3>Portfolio Website</h3>
+            <p>
+                A responsive personal portfolio website
+                built using HTML, CSS and JavaScript.
+            </p>
+            <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="card">
+            <div class="project-icon">🤖</div>
+            <h3>AI Assistant</h3>
+            <p>
+                An intelligent assistant designed to
+                provide useful information using AI.
+            </p>
+            <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <div class="card">
+            <div class="project-icon">📚</div>
+            <h3>Student Management System</h3>
+            <p>
+                A student management application for
+                managing student records and academic data.
+            </p>
+            <a href="#" class="project-link">View Project →</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+<div class="container">
+    <h2 class="section-title">Achievements</h2>
+    <p class="section-subtitle">Milestones and accomplishments</p>
+
+    <div class="card achievement">
+        🏆 Add your academic achievements here.
+    </div>
+
+    <div class="card achievement">
+        🎯 Add your certifications and coding achievements here.
+    </div>
+
+    <div class="card achievement">
+        🚀 Add your hackathons, competitions and awards here.
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-subtitle">
+        Have an opportunity or project in mind? Let's talk!
+    </p>
+
+    <div class="card contact-box">
+        <h3>Get In Touch</h3>
+        <p>Email: <a href="mailto:vaibhavgautam012007@email.com">vaibhavgautam012007@email.com</a></p>
+        <p>GitHub: <a href="https://github.com/VaibhavGautam45">Visit GitHub</a></p>
+        <a href="mailto:vaibhavgautam012007@email.com" class="btn">Send Me an Email</a>
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Vaibhav Gautam. All Rights Reserved.</p>
+    <p>Designed & Built with ❤️</p>
+</footer>
+
+</body>
+</html>
